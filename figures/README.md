@@ -24,6 +24,7 @@ Folder ini berisi gambar hasil analisis data dan evaluasi model yang digunakan d
 | Berkas | Keterangan | Sumber |
 |---|---|---|
 | `cm_eksperimen2_run_a.png` | *Confusion matrix* Run A pada area uji `44000_16000` | Notebook `01` |
+| `cm_eksperimen2_run_b.png` | *Confusion matrix* Run B pada area uji `44000_16000` | Notebook `01` |
 
 ## Eksperimen 3
 

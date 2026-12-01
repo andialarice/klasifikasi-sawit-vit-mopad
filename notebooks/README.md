@@ -55,4 +55,4 @@ Notebook ini menguji pengaruh *learning rate* terhadap kinerja model dengan pemb
 
 ## Lingkungan Eksekusi
 
-Kedua notebook dijalankan di Google Colab. Eksperimen 1 dan Eksperimen 3 menggunakan GPU NVIDIA L4. Satu sesi pelatihan untuk setiap kandidat *learning rate* pada notebook `02` memerlukan waktu sekitar 271 hingga 274 detik. Sebelum menjalankan notebook, sesuaikan alamat folder Google Drive pada sel konfigurasi awal dengan lokasi dataset masing-masing.
+Kedua notebook dijalankan di Google Colab. Eksperimen 1 dan Eksperimen 3 menggunakan GPU NVIDIA L4, sedangkan Eksperimen 2 menggunakan NVIDIA T4. Versi pustaka yang tercatat pada keluaran notebook adalah Python 3.13, PyTorch 2.14.1, dan Transformers 5.22.1. Satu sesi pelatihan untuk setiap kandidat *learning rate* pada notebook `02` memerlukan waktu sekitar 271 hingga 274 detik. Sebelum menjalankan notebook, sesuaikan alamat folder Google Drive pada sel konfigurasi awal dengan lokasi dataset masing-masing.
