@@ -1,0 +1,11 @@
+Run,Kelas,Support,Precision,Recall,F1-score
+Run A (baseline),Dead,161,0.0,0.0,0.0
+Run A (baseline),Grass,57,0.0,0.0,0.0
+Run A (baseline),Healthy,38811,0.9743,0.9391,0.9564
+Run A (baseline),Small,5471,0.6463,0.8625,0.739
+Run A (baseline),Yellow,362,1.0,0.3149,0.479
+Run B (mitigasi),Dead,161,1.0,0.0062,0.0123
+Run B (mitigasi),Grass,57,0.0,0.0,0.0
+Run B (mitigasi),Healthy,38811,0.9785,0.9227,0.9498
+Run B (mitigasi),Small,5471,0.683,0.6951,0.689
+Run B (mitigasi),Yellow,362,0.6842,0.6823,0.6833

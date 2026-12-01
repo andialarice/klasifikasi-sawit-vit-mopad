@@ -1,0 +1,6 @@
+,Run A (baseline),Run B (mitigasi)
+Accuracy,0.9202,0.8886
+Precision macro,0.5241,0.6691
+Recall macro,0.4233,0.4613
+F1-score macro,0.4349,0.4669
+F1-score weighted,0.9214,0.9113
