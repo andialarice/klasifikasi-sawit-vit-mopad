@@ -7,7 +7,7 @@
 
 Repositori ini berisi kode program Tugas Pengganti Ujian Tengah Semester (UTS) Mata Kuliah Dasar Kecerdasan Artificial, Kelompok 3, Program Studi Informatika, Universitas Mulawarman, tahun 2026.
 
-Penelitian ini mengklasifikasikan kondisi pohon kelapa sawit dari citra tajuk hasil *crop* pada foto *Unmanned Aerial Vehicle* (UAV) dataset MOPAD ke dalam lima kelas, yaitu Healthy, Small, Yellow, Grass, dan Dead. Model yang digunakan adalah Vision Transformer ViT-B/16 yang telah dilatih sebelumnya pada ImageNet-21k (`google/vit-base-patch16-224-in21k`), lalu di-*fine-tune* menggunakan pendekatan *transfer learning*.
+Penelitian ini mengklasifikasikan kondisi pohon kelapa sawit dari citra tajuk hasil *crop* pada foto *Unmanned Aerial Vehicle* (UAV) dataset MOPAD ke dalam lima kelas, yaitu Healthy, Small, Yellow, Grass, dan Dead, yang berpadanan dengan kelas Healthy, Smallish, Yellowish, Mismanaged, dan Dead pada instruksi tugas. Hasil dilaporkan menggunakan nama label asli pada berkas anotasi. Model yang digunakan adalah Vision Transformer ViT-B/16 yang telah dilatih sebelumnya pada ImageNet-21k (`google/vit-base-patch16-224-in21k`), lalu di-*fine-tune* menggunakan pendekatan *transfer learning*.
 
 ## Ringkasan
 
@@ -145,7 +145,7 @@ Gambar pendukung lainnya, seperti distribusi kelas, contoh crop, dan *confusion 
 ## Keterbatasan
 
 - Data kelas minoritas sangat sedikit, dan kelas Grass hampir seluruhnya berasal dari satu area.
-- Pemetaan label Grass ke istilah Mismanaged pada instruksi tugas belum dapat dibuktikan dari berkas anotasi, sehingga hasil dilaporkan menggunakan nama label asli.
+- Pemetaan label Grass ke kelas Mismanaged pada instruksi tugas disimpulkan dari literatur (Zheng et al., 2021; Thapa et al., 2025), bukan dari dokumentasi resmi dataset.
 - Tuning hanya mencakup tiga kandidat *learning rate*, dan *validation set* Eksperimen 3 tidak memuat kelas Grass.
 - Seluruh eksperimen dijalankan dengan satu *seed* tanpa validasi silang.
 
