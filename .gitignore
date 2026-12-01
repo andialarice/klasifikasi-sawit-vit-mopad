@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Dataset dan model (terlalu besar untuk GitHub)
+# Dataset dan model
 uav_palm_data/
 cropped_palm_data/
 vit_palm_model/
