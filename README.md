@@ -40,7 +40,7 @@ Penjelasan rinci setiap folder terdapat pada berkas `README.md` di dalam folder 
 
 ## Dataset
 
-Penelitian ini menggunakan dataset publik MOPAD (*Multi-class Oil PAlm Detection*) dari Zheng et al. (2021), yang dapat diunduh melalui repositori <https://github.com/rs-dl/MOPAD>. Dataset tidak disertakan dalam repositori ini karena ukurannya besar.
+Penelitian ini menggunakan dataset publik MOPAD (*Multi-class Oil PAlm Detection*) dari Zheng et al. (2021), yang dapat diunduh melalui repositori <https://github.com/rs-dl/MOPAD>. Data yang dipakai adalah rilis Site 2 melalui tautan Google Drive pada repositori tersebut; data Site 1 hanya tersedia melalui Baidu Wangpan sehingga tidak digunakan. Dataset tidak disertakan dalam repositori ini karena ukurannya besar.
 
 Setiap pohon dalam anotasi COCO dipotong sesuai *bounding box*-nya menjadi satu citra tajuk berukuran asli 24 hingga 126 piksel, lalu diubah ukurannya menjadi 224 × 224 piksel.
 
@@ -53,7 +53,7 @@ Setiap pohon dalam anotasi COCO dipotong sesuai *bounding box*-nya menjadi satu 
 | Dead | 295 | 0,19% |
 | **Total** | **151.586** | **100%** |
 
-Data berasal dari tiga area kebun, yang ditandai oleh awalan nama berkas foto: `44000_16000`, `44000_4000`, dan `52000_20000`. Anotasi mencatat 295.657 pohon (262.811 pada data latih dan 32.846 pada data validasi), lebih sedikit daripada 363.877 pohon yang dilaporkan Zheng et al. (2021). Dari 3.999 foto latih yang tercatat pada anotasi, hanya 1.803 berkas yang tersedia pada rilis publik, sehingga penelitian ini memakai foto yang tersedia saja.
+Data berasal dari tiga area kebun, yang ditandai oleh awalan nama berkas foto: `44000_16000`, `44000_4000`, dan `52000_20000`. Anotasi mencatat 295.657 pohon (262.811 pada data latih dan 32.846 pada data validasi), lebih sedikit daripada 363.877 pohon yang dilaporkan Zheng et al. (2021). Dari 3.999 foto latih yang tercatat pada anotasi, hanya 1.803 berkas yang tersedia pada rilis publik (folder `train2017` di Google Drive MOPAD memang hanya berisi 1.803 foto), sehingga penelitian ini memakai foto yang tersedia saja.
 
 ## Metodologi
 
@@ -67,7 +67,7 @@ Penelitian ini terdiri atas tiga eksperimen yang terutama berbeda pada cara pemb
 | **Eksperimen 2** | Seluruh area `44000_16000` menjadi data uji; validasi sekitar 12% dari dua area lain berbasis blok 3.072 piksel, dan foto latih yang beririsan dengan validasi dikeluarkan | 13.750 / 6.899 / 44.862 | Epoch terakhir (validasi tidak dipakai) | Menguji generalisasi pada area kebun baru |
 | **Eksperimen 3** | Latih dari area `52000_20000`, validasi dari area `44000_4000`, dan uji dari area `44000_16000` | 12.952 / 51.831 / 44.862 | F1-score macro validasi tertinggi | *Hyperparameter tuning* untuk *learning rate* |
 
-Pada Eksperimen 2 dan 3, Run A merupakan *baseline*, sedangkan Run B menambahkan augmentasi (flip, rotasi, dan *color jitter*) serta *cross-entropy* berbobot kelas untuk menangani ketidakseimbangan kelas. Kelas Healthy dan Small pada data latih kedua eksperimen tersebut dibatasi masing-masing 6.000 citra, sehingga data latihnya jauh lebih kecil daripada Eksperimen 1 dan perbandingan antareksperimen perlu dibaca dengan hati-hati.
+Pada Eksperimen 2 dan 3, kelas Healthy dan Small pada data latih dibatasi masing-masing 6.000 citra (*undersampling*) untuk kedua run, sehingga data latihnya jauh lebih kecil daripada Eksperimen 1 dan perbandingan antareksperimen perlu dibaca dengan hati-hati. Run A (*baseline*) tidak memakai augmentasi maupun bobot kelas, sedangkan Run B menambahkan augmentasi (flip, rotasi, dan *color jitter*) serta *cross-entropy* berbobot kelas. Eksperimen 2 dilatih dengan *loop* PyTorch dan dievaluasi menggunakan bobot epoch terakhir, sedangkan Eksperimen 3 memakai `Trainer` Hugging Face dengan pemilihan *checkpoint* berdasarkan F1-score macro validasi.
 
 | Parameter | Nilai |
 |---|---|
@@ -79,7 +79,7 @@ Pada Eksperimen 2 dan 3, Run A merupakan *baseline*, sedangkan Run B menambahkan
 | Jumlah epoch | 3 (Eksperimen 1), 2 (Eksperimen 2 dan 3) |
 | Implementasi pelatihan | `Trainer` Hugging Face (Eksperimen 1 dan 3), *loop* PyTorch dengan AMP (Eksperimen 2) |
 | Seed | 42 |
-| Lingkungan | Google Colab; GPU NVIDIA L4 pada Eksperimen 1 dan 3, sedangkan GPU Eksperimen 2 tidak tercatat |
+| Lingkungan | Google Colab; GPU NVIDIA L4 pada Eksperimen 1 dan 3. Jenis GPU Eksperimen 2 tidak dicetak pada output pelatihan, tetapi metadata runtime notebook `01` mencatat NVIDIA T4 |
 
 ## Cara Menjalankan
 

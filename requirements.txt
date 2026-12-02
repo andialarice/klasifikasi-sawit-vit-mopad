@@ -1,6 +1,8 @@
-torch
+# Diuji di Google Colab dengan Python 3.13.
+# Versi torch dan transformers sesuai keluaran notebook; pustaka lain memakai versi bawaan Colab.
+torch==2.14.1
 torchvision
-transformers
+transformers==5.22.1
 datasets
 evaluate
 accelerate
