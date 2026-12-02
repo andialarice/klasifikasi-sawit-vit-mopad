@@ -1,6 +1,6 @@
 # Gambar
 
-Folder ini berisi gambar hasil analisis data dan evaluasi model yang digunakan dalam laporan dan presentasi. Seluruh gambar dihasilkan oleh notebook di folder [`notebooks/`](../notebooks/).
+Folder ini berisi gambar hasil analisis data dan evaluasi model yang digunakan dalam laporan dan presentasi. Seluruh gambar berasal dari hasil notebook di folder [`notebooks/`](../notebooks/).
 
 ## Analisis Data
 
@@ -14,9 +14,9 @@ Folder ini berisi gambar hasil analisis data dan evaluasi model yang digunakan d
 
 | Berkas | Keterangan | Sumber |
 |---|---|---|
-| `kurva_pelatihan_eksperimen1.png` | Kurva *loss* dan akurasi selama pelatihan | Notebook `01` |
+| `kurva_pelatihan_eksperimen1.png` | Kurva *loss* dan akurasi validasi per epoch | Digambar dari log pelatihan di notebook `01` |
 | `cm_eksperimen1.png` | *Confusion matrix* pada data uji | Notebook `01` |
-| `sampel_salah_eksperimen1.png` | Contoh citra yang salah diklasifikasikan | Notebook `01` |
+| `sampel_salah_eksperimen1.png` | Satu-satunya citra uji yang salah diklasifikasikan | Notebook `01` |
 | `skor_kepercayaan_eksperimen1.png` | Sebaran skor kepercayaan prediksi | Notebook `01` |
 
 ## Eksperimen 2
@@ -24,6 +24,7 @@ Folder ini berisi gambar hasil analisis data dan evaluasi model yang digunakan d
 | Berkas | Keterangan | Sumber |
 |---|---|---|
 | `cm_eksperimen2_run_a.png` | *Confusion matrix* Run A pada area uji `44000_16000` | Notebook `01` |
+| `cm_eksperimen2_run_b.png` | *Confusion matrix* Run B pada area uji `44000_16000` | Notebook `01` |
 
 ## Eksperimen 3
 

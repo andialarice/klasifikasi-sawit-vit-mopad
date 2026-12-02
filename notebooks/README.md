@@ -9,16 +9,20 @@ Folder ini berisi dua notebook Google Colab yang digunakan dalam penelitian. Ked
 
 ## 01_Eksperimen_1_dan_2.ipynb
 
-Notebook ini memuat seluruh tahapan awal penelitian, mulai dari membaca anotasi hingga melatih dan mengevaluasi model.
+Notebook ini terbagi menjadi delapan bagian.
 
-**Tahapan utama**
+| Bagian | Isi |
+|---|---|
+| 1. Akuisisi dan Pemahaman Data | Membaca anotasi COCO, memeriksa *bounding box*, dan mencocokkan anotasi dengan berkas foto yang tersedia |
+| 2. Tabel Pohon dan Pembagian Data Eksperimen 1 | Membuat `tabel_pohon.csv`, lalu membagi data per foto dengan StratifiedGroupKFold tujuh lipatan |
+| 3. Analisis Data Eksploratif | Distribusi kelas, distribusi kelas per area, dan contoh *crop* untuk setiap kelas |
+| 4. Crop RoI | Memotong setiap pohon sesuai *bounding box*-nya ke folder `{bagian}/{kelas}` |
+| 5. Instalasi Pustaka | Memasang pustaka Hugging Face yang diperlukan |
+| 6. Eksperimen 1: *Fine-Tuning* | Melatih ViT-B/16 dengan `Trainer` Hugging Face selama tiga epoch |
+| 7. Eksperimen 1: Evaluasi dan Pemeriksaan Kebocoran | Mengevaluasi *checkpoint* epoch 2 pada *test set* dan memeriksa irisan spasial antara foto latih, validasi, dan uji |
+| 8. Eksperimen 2 | Pembagian *leave-one-area-out* dengan *spatial purging*, pelatihan Run A dan Run B, serta evaluasi pada area `44000_16000` |
 
-1. Membaca anotasi COCO dataset MOPAD dan mencocokkannya dengan berkas foto yang benar-benar tersedia.
-2. Memeriksa integritas data, meliputi berkas yang hilang dan *bounding box* yang tidak valid.
-3. Melakukan *Exploratory Data Analysis* (EDA), meliputi distribusi kelas, distribusi area, dan contoh citra tiap kelas.
-4. Memotong setiap pohon sesuai *bounding box*-nya menjadi citra tajuk, lalu menyimpan ringkasannya dalam `tabel_pohon.csv`.
-5. **Eksperimen 1.** Data dibagi per foto menggunakan StratifiedGroupKFold, lalu model dilatih selama tiga epoch menggunakan Hugging Face `Trainer`.
-6. **Eksperimen 2.** Seluruh area `44000_16000` dijadikan data uji. Data validasi diambil sekitar 12% dari dua area lainnya dengan pengelompokan berbasis blok koordinat berukuran 3.072 piksel, dan foto latih yang beririsan secara spasial dengan foto validasi dikeluarkan. Model dilatih selama dua epoch dengan *training loop* PyTorch dan *mixed precision* (AMP), lalu bobot dari epoch terakhir digunakan untuk pengujian.
+**Rincian Eksperimen 2.** Seluruh area `44000_16000` dijadikan data uji. Data validasi diambil sekitar 12% dari dua area lainnya dengan StratifiedGroupKFold berbasis blok koordinat 3.072 piksel, dan foto latih yang beririsan dengan foto validasi dikeluarkan. Kelas Healthy dan Small pada data latih dibatasi masing-masing 6.000 citra. Model dilatih dua epoch dengan *loop* PyTorch, *mixed precision* (AMP), dan *learning rate* konstan 5 × 10⁻⁵. Model dari epoch terakhir langsung dievaluasi pada data uji, sehingga data validasi tidak dipakai untuk memilih model.
 
 **Masukan**
 
@@ -26,9 +30,9 @@ Notebook ini memuat seluruh tahapan awal penelitian, mulai dari membaca anotasi 
 
 **Keluaran**
 
-- `tabel_pohon.csv`, yaitu daftar seluruh citra tajuk beserta kelas, area, dan nama foto asalnya.
+- `tabel_pohon.csv` dan `tabel_pohon_split.csv`, yaitu daftar seluruh citra tajuk beserta kelas, area, foto asal, dan pembagian data Eksperimen 1.
 - Citra tajuk hasil *crop* dan bobot model hasil pelatihan. Keduanya tidak diunggah ke repositori ini karena ukurannya besar.
-- Grafik EDA, kurva pelatihan, dan *confusion matrix* yang ditampilkan langsung di dalam notebook.
+- Grafik EDA, log pelatihan per epoch, *classification report*, dan *confusion matrix* yang tersimpan sebagai output sel.
 
 ## 02_Tuning_Learning_Rate_Eksperimen_3.ipynb
 
@@ -38,7 +42,7 @@ Notebook ini menguji pengaruh *learning rate* terhadap kinerja model dengan pemb
 
 1. Membaca `tabel_pohon.csv` dan membagi data per area. Area `52000_20000` digunakan sebagai data latih, area `44000_4000` sebagai data validasi, dan area `44000_16000` sebagai data uji.
 2. Membatasi kelas Healthy dan Small pada data latih masing-masing 6.000 citra.
-3. Melatih model dengan tiga kandidat *learning rate*, yaitu 1 × 10⁻⁴, 5 × 10⁻⁵, dan 2 × 10⁻⁵, masing-masing selama dua epoch.
+3. Melatih model dengan tiga kandidat *learning rate*, yaitu 1 × 10⁻⁴, 5 × 10⁻⁵, dan 2 × 10⁻⁵, masing-masing selama dua epoch dengan `Trainer` Hugging Face.
 4. Memilih *learning rate* dengan F1-score macro validasi tertinggi.
 5. Melatih ulang model dengan *learning rate* terpilih dalam dua konfigurasi, yaitu Run A (*baseline*) dan Run B (augmentasi serta *cross-entropy* berbobot kelas), lalu mengevaluasinya pada data uji.
 
@@ -55,4 +59,4 @@ Notebook ini menguji pengaruh *learning rate* terhadap kinerja model dengan pemb
 
 ## Lingkungan Eksekusi
 
-Kedua notebook dijalankan di Google Colab. Eksperimen 1 dan Eksperimen 3 menggunakan GPU NVIDIA L4. Satu sesi pelatihan untuk setiap kandidat *learning rate* pada notebook `02` memerlukan waktu sekitar 271 hingga 274 detik. Sebelum menjalankan notebook, sesuaikan alamat folder Google Drive pada sel konfigurasi awal dengan lokasi dataset masing-masing.
+Kedua notebook dijalankan di Google Colab. Eksperimen 1 dan Eksperimen 3 menggunakan GPU NVIDIA L4, sedangkan jenis GPU pada saat Eksperimen 2 dijalankan tidak tercatat pada output notebook. Satu sesi pelatihan untuk setiap kandidat *learning rate* pada notebook `02` memerlukan waktu sekitar 271 hingga 274 detik. Sebelum menjalankan notebook, sesuaikan alamat folder Google Drive pada sel konfigurasi awal dengan lokasi dataset masing-masing.

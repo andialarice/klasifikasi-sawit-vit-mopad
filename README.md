@@ -7,14 +7,19 @@
 
 Repositori ini berisi kode program Tugas Pengganti Ujian Tengah Semester (UTS) Mata Kuliah Dasar Kecerdasan Artificial, Kelompok 3, Program Studi Informatika, Universitas Mulawarman, tahun 2026.
 
-Penelitian ini mengklasifikasikan kondisi pohon kelapa sawit dari citra tajuk hasil *crop* pada foto *Unmanned Aerial Vehicle* (UAV) dataset MOPAD ke dalam lima kelas, yaitu Healthy, Small, Yellow, Grass, dan Dead, yang berpadanan dengan kelas Healthy, Smallish, Yellowish, Mismanaged, dan Dead pada instruksi tugas. Hasil dilaporkan menggunakan nama label asli pada berkas anotasi. Model yang digunakan adalah Vision Transformer ViT-B/16 yang telah dilatih sebelumnya pada ImageNet-21k (`google/vit-base-patch16-224-in21k`), lalu di-*fine-tune* menggunakan pendekatan *transfer learning*.
+Penelitian ini mengklasifikasikan kondisi pohon kelapa sawit dari citra tajuk hasil *crop* pada foto *Unmanned Aerial Vehicle* (UAV) dataset MOPAD ke dalam lima kelas, yaitu Healthy, Small, Yellow, Grass, dan Dead. Nama kelas mengikuti label asli pada berkas anotasi, karena padanan Grass dengan kelas Mismanaged pada instruksi tugas belum dapat dibuktikan. Model yang digunakan adalah Vision Transformer ViT-B/16 yang telah dilatih sebelumnya pada ImageNet-21k (`google/vit-base-patch16-224-in21k`), lalu di-*fine-tune* menggunakan pendekatan *transfer learning*.
 
 ## Ringkasan
 
 - Dari 2.303 foto drone yang tersedia, diperoleh 151.586 citra tajuk dengan distribusi kelas yang sangat timpang: Healthy mencakup 75,76% data, sedangkan Dead hanya 0,19% (rasio sekitar 389:1).
 - Pada Eksperimen 1, model mencapai akurasi uji 0,99995 dan F1-score macro 0,99997. Namun, pemeriksaan koordinat foto menunjukkan bahwa foto validasi dan uji beririsan secara spasial dengan foto latih, sehingga hasil ini kemungkinan melebih-lebihkan kemampuan generalisasi.
-- Ketika model diuji pada area kebun yang tidak pernah dilihat saat pelatihan, F1-score macro turun menjadi 0,4349 hingga 0,5299. Kelas langka, terutama Dead dan Grass, menjadi hambatan utama.
+- Ketika model diuji pada area kebun yang tidak pernah dilihat saat pelatihan, F1-score macro turun menjadi 0,4349 hingga 0,5299. Penurunan ini juga dipengaruhi data latih yang jauh lebih sedikit, yaitu sekitar 13 ribu *crop* dibanding 108 ribu pada Eksperimen 1. Kelas langka, terutama Dead dan Grass, menjadi hambatan utama.
 - *Hyperparameter tuning* memilih *learning rate* 5 × 10⁻⁵ berdasarkan F1-score macro validasi tertinggi, yaitu 0,4170.
+
+## Laporan dan Presentasi
+
+- [Laporan lengkap (PDF)](docs/Laporan_UTS_AI_Kelompok3_ViT-B16_MOPAD.pdf)
+- [Materi presentasi (PDF)](docs/Presentasi_UTS_AI_Kelompok3_ViT-B16_MOPAD.pdf)
 
 ## Struktur Repositori
 
@@ -48,32 +53,33 @@ Setiap pohon dalam anotasi COCO dipotong sesuai *bounding box*-nya menjadi satu 
 | Dead | 295 | 0,19% |
 | **Total** | **151.586** | **100%** |
 
-Data berasal dari tiga area kebun, yang ditandai oleh awalan nama berkas foto: `44000_16000`, `44000_4000`, dan `52000_20000`. Dari 3.999 foto latih yang tercatat pada anotasi, hanya 1.803 berkas yang tersedia pada rilis publik, sehingga penelitian ini memakai foto yang tersedia saja.
+Data berasal dari tiga area kebun, yang ditandai oleh awalan nama berkas foto: `44000_16000`, `44000_4000`, dan `52000_20000`. Anotasi mencatat 295.657 pohon (262.811 pada data latih dan 32.846 pada data validasi), lebih sedikit daripada 363.877 pohon yang dilaporkan Zheng et al. (2021). Dari 3.999 foto latih yang tercatat pada anotasi, hanya 1.803 berkas yang tersedia pada rilis publik, sehingga penelitian ini memakai foto yang tersedia saja.
 
 ## Metodologi
 
-Model diimplementasikan dengan `ViTForImageClassification` dari Hugging Face Transformers. *Classification head* bawaan diganti dengan lapisan linear berkeluaran lima kelas, lalu seluruh parameter model di-*fine-tune* menggunakan optimizer AdamW dan penjadwal *learning rate* linear.
+Model diimplementasikan dengan `ViTForImageClassification` dari Hugging Face Transformers. *Classification head* bawaan diganti dengan lapisan linear berkeluaran lima kelas, lalu seluruh parameter model di-*fine-tune* menggunakan optimizer AdamW.
 
 Penelitian ini terdiri atas tiga eksperimen yang terutama berbeda pada cara pembagian data.
 
-| Eksperimen | Pembagian data | Tujuan |
-|---|---|---|
-| **Eksperimen 1** | Dibagi per foto dengan StratifiedGroupKFold (latih 108.319, validasi 21.980, uji 21.287 crop) | Membangun model awal |
-| **Eksperimen 2** | Seluruh area `44000_16000` menjadi data uji; validasi sekitar 12% dari dua area lain berbasis blok 3.072 piksel, dan foto latih yang beririsan dengan validasi dikeluarkan | Menguji generalisasi pada area kebun baru |
-| **Eksperimen 3** | Latih dari area `52000_20000`, validasi dari area `44000_4000`, dan uji dari area `44000_16000` | *Hyperparameter tuning* untuk *learning rate* |
+| Eksperimen | Pembagian data | Latih / validasi / uji (*crop*) | Pemilihan model | Tujuan |
+|---|---|---|---|---|
+| **Eksperimen 1** | Dibagi per foto dengan StratifiedGroupKFold | 108.319 / 21.980 / 21.287 | Akurasi validasi tertinggi (epoch 2) | Membangun model awal |
+| **Eksperimen 2** | Seluruh area `44000_16000` menjadi data uji; validasi sekitar 12% dari dua area lain berbasis blok 3.072 piksel, dan foto latih yang beririsan dengan validasi dikeluarkan | 13.750 / 6.899 / 44.862 | Epoch terakhir (validasi tidak dipakai) | Menguji generalisasi pada area kebun baru |
+| **Eksperimen 3** | Latih dari area `52000_20000`, validasi dari area `44000_4000`, dan uji dari area `44000_16000` | 12.952 / 51.831 / 44.862 | F1-score macro validasi tertinggi | *Hyperparameter tuning* untuk *learning rate* |
 
-Pada Eksperimen 2 dan 3, Run A merupakan *baseline*, sedangkan Run B menambahkan augmentasi (flip, rotasi, dan *color jitter*) serta *cross-entropy* berbobot kelas untuk menangani ketidakseimbangan kelas. Kelas Healthy dan Small pada data latih kedua eksperimen tersebut dibatasi masing-masing 6.000 citra.
+Pada Eksperimen 2 dan 3, Run A merupakan *baseline*, sedangkan Run B menambahkan augmentasi (flip, rotasi, dan *color jitter*) serta *cross-entropy* berbobot kelas untuk menangani ketidakseimbangan kelas. Kelas Healthy dan Small pada data latih kedua eksperimen tersebut dibatasi masing-masing 6.000 citra, sehingga data latihnya jauh lebih kecil daripada Eksperimen 1 dan perbandingan antareksperimen perlu dibaca dengan hati-hati.
 
 | Parameter | Nilai |
 |---|---|
 | Checkpoint pra-latih | `google/vit-base-patch16-224-in21k` |
 | Ukuran masukan | 224 × 224 piksel |
-| Optimizer | AdamW dengan penjadwal linear |
+| Optimizer | AdamW; penjadwal linear pada Eksperimen 1 dan 3, *learning rate* konstan pada Eksperimen 2 |
 | Learning rate | 5 × 10⁻⁵ (dipilih melalui tuning pada Eksperimen 3) |
 | Batch size | 32 |
 | Jumlah epoch | 3 (Eksperimen 1), 2 (Eksperimen 2 dan 3) |
+| Implementasi pelatihan | `Trainer` Hugging Face (Eksperimen 1 dan 3), *loop* PyTorch dengan AMP (Eksperimen 2) |
 | Seed | 42 |
-| Lingkungan | Google Colab (GPU NVIDIA L4 pada Eksperimen 1 dan 3) |
+| Lingkungan | Google Colab; GPU NVIDIA L4 pada Eksperimen 1 dan 3, sedangkan GPU Eksperimen 2 tidak tercatat |
 
 ## Cara Menjalankan
 
@@ -93,7 +99,7 @@ Pada Eksperimen 2 dan 3, Run A merupakan *baseline*, sedangkan Run B menambahkan
    | `01_Eksperimen_1_dan_2.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/andialarice/klasifikasi-sawit-vit-mopad/blob/main/notebooks/01_Eksperimen_1_dan_2.ipynb) |
    | `02_Tuning_Learning_Rate_Eksperimen_3.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/andialarice/klasifikasi-sawit-vit-mopad/blob/main/notebooks/02_Tuning_Learning_Rate_Eksperimen_3.ipynb) |
 
-3. Pilih GPU melalui **Runtime → Change runtime type**. Kelompok kami menggunakan NVIDIA L4.
+3. Pilih GPU melalui **Runtime → Change runtime type**. Eksperimen 1 dan 3 kelompok kami dijalankan dengan NVIDIA L4.
 4. Jalankan notebook `01` terlebih dahulu karena notebook ini membuat `tabel_pohon.csv`, kemudian jalankan notebook `02`.
 
 Seluruh pustaka yang digunakan tercantum dalam `requirements.txt` dan sudah tersedia secara bawaan di Google Colab, kecuali beberapa pustaka yang dipasang di dalam notebook.
@@ -145,8 +151,9 @@ Gambar pendukung lainnya, seperti distribusi kelas, contoh crop, dan *confusion 
 ## Keterbatasan
 
 - Data kelas minoritas sangat sedikit, dan kelas Grass hampir seluruhnya berasal dari satu area.
-- Pemetaan label Grass ke kelas Mismanaged pada instruksi tugas disimpulkan dari literatur (Zheng et al., 2021; Thapa et al., 2025), bukan dari dokumentasi resmi dataset.
+- Pemetaan label Grass ke istilah Mismanaged pada instruksi tugas belum dapat dibuktikan dari berkas anotasi, sehingga hasil dilaporkan menggunakan nama label asli.
 - Tuning hanya mencakup tiga kandidat *learning rate*, dan *validation set* Eksperimen 3 tidak memuat kelas Grass.
+- Ketiga eksperimen berbeda dalam jumlah data latih, jumlah epoch, dan cara pemilihan model, sehingga perbandingan antareksperimen bersifat indikatif.
 - Seluruh eksperimen dijalankan dengan satu *seed* tanpa validasi silang.
 
 ## Bobot Model
@@ -160,21 +167,21 @@ Urutan anggota disusun berdasarkan besarnya kontribusi dalam pengerjaan kode dan
 | No | Nama | NIM |
 |---|---|---|
 | 1 | Muh Ghazy Daffa Sampe | 2309106063 |
-| 2 | Andi Muhammad Alarice Haekal | 2509106083 |
-| 3 | Aryasatya Rakha Phanyputra | 2509106066 |
-| 4 | Nuril Akmal | 2509106074 |
+| 2 | Nuril Akmal | 2509106074 |
+| 3 | Andi Muhammad Alarice Haekal | 2509106083 |
+| 4 | Aryasatya Rakha Phanyputra | 2509106066 |
 | 5 | Muhammad Ihsan Rosadi | 2509106081 |
 | 6 | Ulung Priskeaji Bintang Ramadhan | 2509106051 |
-| 7 | Clive Owen Surianto | 2509106053 |
-| 8 | Nathanael Larry Glasia | 2509106068 |
-| 9 | Nuur Rahman Fadlilah | 2509106056 |
-| 10 | Ahmad Mujahid | 2509106059 |
+| 7 | Muhammad Noval Arifinnur | 2509106079 |
+| 8 | Ahmad Mujahid | 2509106059 |
+| 9 | Arif Abdurrahman Siddiq | 2509106064 |
+| 10 | Zeinal Abidin | 2509106075 |
 | 11 | Christian Laga Lewo Maran | 2509106058 |
 | 12 | Muhammad Naufal Abimar | 2509106050 |
-| 13 | Muhammad Noval Arifinnur | 2509106079 |
+| 13 | Nathanael Larry Glasia | 2509106068 |
 | 14 | Hammam Syamil | 2509106073 |
-| 15 | Arif Abdurrahman Siddiq | 2509106064 |
-| 16 | Zeinal Abidin | 2509106075 |
+| 15 | Nuur Rahman Fadlilah | 2509106056 |
+| 16 | Clive Owen Surianto | 2509106053 |
 | 17 | Mahdi Sarwan Abdullah | 2509106067 |
 | 18 | Aditya Nur Atha | 2509106082 |
 
