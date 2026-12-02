@@ -167,8 +167,8 @@ Urutan anggota disusun berdasarkan besarnya kontribusi dalam pengerjaan kode dan
 | No | Nama | NIM |
 |---|---|---|
 | 1 | Muh Ghazy Daffa Sampe | 2309106063 |
-| 2 | Nuril Akmal | 2509106074 |
-| 3 | Andi Muhammad Alarice Haekal | 2509106083 |
+| 2 | Andi Muhammad Alarice Haekal | 2509106083 |
+| 3 | Nuril Akmal | 2509106074 |
 | 4 | Aryasatya Rakha Phanyputra | 2509106066 |
 | 5 | Muhammad Ihsan Rosadi | 2509106081 |
 | 6 | Ulung Priskeaji Bintang Ramadhan | 2509106051 |
