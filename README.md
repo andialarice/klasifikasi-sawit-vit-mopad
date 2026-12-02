@@ -175,14 +175,14 @@ Urutan anggota disusun berdasarkan besarnya kontribusi dalam pengerjaan kode dan
 | 7 | Muhammad Noval Arifinnur | 2509106079 |
 | 8 | Ahmad Mujahid | 2509106059 |
 | 9 | Arif Abdurrahman Siddiq | 2509106064 |
-| 10 | Zeinal Abidin | 2509106075 |
-| 11 | Christian Laga Lewo Maran | 2509106058 |
-| 12 | Muhammad Naufal Abimar | 2509106050 |
-| 13 | Nathanael Larry Glasia | 2509106068 |
-| 14 | Hammam Syamil | 2509106073 |
-| 15 | Nuur Rahman Fadlilah | 2509106056 |
-| 16 | Clive Owen Surianto | 2509106053 |
-| 17 | Mahdi Sarwan Abdullah | 2509106067 |
+| 10 | Mahdi Sarwan Abdullah | 2509106067 |
+| 11 | Zeinal Abidin | 2509106075 |
+| 12 | Christian Laga Lewo Maran | 2509106058 |
+| 13 | Clive Owen Surianto | 2509106053 |
+| 14 | Nathanael Larry Glasia | 2509106068 |
+| 15 | Muhammad Naufal Abimar | 2509106050 |
+| 16 | Hammam Syamil | 2509106073 |
+| 17 | Nuur Rahman Fadlilah | 2509106056 |
 | 18 | Aditya Nur Atha | 2509106082 |
 
 ## Referensi
